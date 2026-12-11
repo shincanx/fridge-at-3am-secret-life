@@ -253,6 +253,6 @@ dv.rectangle([0, H - R(30), W, H], fill=(10, 16, 38, 60))
 img = Image.alpha_composite(img.convert("RGBA"), vig).convert("RGB")
 
 img = img.resize((1024, 1024), Image.LANCZOS)
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
+os.makedirs(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), exist_ok=True)
 img.save(OUT, "PNG", optimize=True)
 print("wrote", OUT, os.path.getsize(OUT), "bytes")
